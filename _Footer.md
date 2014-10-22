@@ -1,1 +1,1 @@
-[http://stemstorage.com](http://stemstorage.com) 2014
+Project home: [http://stemstorage.com](http://stemstorage.com)
