@@ -1,1 +1,1 @@
-Welcome to the stem wiki!
+Welcome to the STEM wiki.
