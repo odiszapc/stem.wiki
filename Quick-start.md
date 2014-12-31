@@ -37,10 +37,8 @@ First, install the latest JDK7 and Maven package manager.
 
 2. Review `/opt/stem/clustermanager/conf/cluster.yaml` configuration file, it's self explained:
 
-
-    zookeeper_endpoint: localhost:2181   # Where the Zookeeper lives
-    web_listen_address: 0.0.0.0:9997     # REST API and Web UI
-
+>    zookeeper_endpoint: localhost:2181   # Where the Zookeeper lives
+>    web_listen_address: 0.0.0.0:9997     # REST API and Web UI
 
 3. Start Cluster Manager: `/opt/stem/clustermanager/bin/cluster-manager.sh`
 
