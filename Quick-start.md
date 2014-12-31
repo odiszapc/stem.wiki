@@ -3,7 +3,7 @@ This document describes how to build and start single-node configuration of STEM
 To build STEM from sources you'll need:
 
 * Linux/Windows
-* Oracle JVM HotSpot 1.7
+* Oracle JVM HotSpot 7+
 * Cassandra 2.0+
 * Zookeeper
 * Maven 2
@@ -11,22 +11,22 @@ To build STEM from sources you'll need:
 First, install the latest JDK7 and Maven package manager.
 
 #### Install Cassandra and Zookeeper:
-1. Download Cassandra (http://archive.apache.org/dist/cassandra/2.0.9/apache-cassandra-2.0.9-bin.tar.gz) and extract it to `/opt/cassandra`. No custom configuration here.
+1. Download Cassandra (http://archive.apache.org/dist/cassandra/2.0.9/apache-cassandra-2.0.9-bin.tar.gz) and extract it to `/opt/apache-cassandra-2.0.9`. No custom configuration here.
 
-2. Start the Cassandra node: `/opt/cassandra/bin/cassandra`
+2. Start the Cassandra node: `/opt/apache-cassandra-2.0.9/bin/cassandra`
 
-3. Download Zookeeer (http://apache-mirror.rbc.ru/pub/apache/zookeeper/zookeeper-3.4.6/zookeeper-3.4.6.tar.gz) and extract it into `/opt/zookeeper`
+3. Download Zookeeer (http://apache-mirror.rbc.ru/pub/apache/zookeeper/zookeeper-3.4.6/zookeeper-3.4.6.tar.gz) and extract it into `/opt/zookeeper-3.4.6`
 
-4. Create configuration file: `cp /opt/zookeeper/conf/zoo_sample.cfg /opt/zookeeper/conf/zoo.cfg`
+4. Create configuration file: `cp /opt/zookeeper-3.4.6/conf/zoo_sample.cfg /opt/zookeeper-3.4.6/conf/zoo.cfg`
 
-5. Start Zookeeper instance: `/opt/zookeeper/bin/zkServer.sh start`
+5. Start Zookeeper instance: `/opt/zookeeper-3.4.6/bin/zkServer.sh start`
 
 #### Install STEM
 1. Prepare directories: `mkdir -p /opt/stem/clustermanager; mkdir /opt/stem/storagenode`
 
-2. Download sources: `mkdir -p /opt/stem/src; cd /opt/stem/src; git clone git@github.com:odiszapc/stem.git`
+2. Download sources: `mkdir -p /opt/stem/src; cd /opt/stem/src; git clone https://github.com/odiszapc/stem.git`
 
-3. Build: `mvn package -DskipTests`
+3. Build: `cd /opt/stem/src/stem; mvn package -DskipTests`
 
 4. Cluster manager and Storage node packages are located in `/opt/stem/src/release` directory as tar.gz archives, extract them into `/opt/stem/clustermanager` and `/opt/stem/storagenode` directories respectively
 
