@@ -69,4 +69,4 @@ If manager responds you with `{"message":"Cluster successfully created"}` you're
 
 You'll see: `{"message":"Node was successfully added to cluster","result":"success"}`
 
-Now cluster on a single node is running.
+Now cluster is ready.
