@@ -11,26 +11,24 @@ To build STEM from sources you'll need:
 First, install the latest JDK7 and Maven package manager.
 
 #### Install Cassandra and Zookeeper:
-1. Download Cassandra: http://archive.apache.org/dist/cassandra/2.0.9/apache-cassandra-2.0.9-bin.tar.gz and extract it to /opt/cassandra. No special configuration here.
+1. Download Cassandra (http://archive.apache.org/dist/cassandra/2.0.9/apache-cassandra-2.0.9-bin.tar.gz) and extract it to `/opt/cassandra`. No custom configuration here.
 
-2. Start Cassandra node: `/opt/cassandra/bin/cassandra start script`
+2. Start the Cassandra node: `/opt/cassandra/bin/cassandra`
 
-3. Download Zookeeer: http://apache-mirror.rbc.ru/pub/apache/zookeeper/zookeeper-3.4.6/zookeeper-3.4.6.tar.gz and extract it into /opt/zookeeper
+3. Download Zookeeer (http://apache-mirror.rbc.ru/pub/apache/zookeeper/zookeeper-3.4.6/zookeeper-3.4.6.tar.gz) and extract it into `/opt/zookeeper`
 
 4. Create configuration file: `cp /opt/zookeeper/conf/zoo_sample.cfg /opt/zookeeper/conf/zoo.cfg`
 
 5. Start Zookeeper instance: `/opt/zookeeper/bin/zkServer.sh start`
 
-#### Install STEM components: Cluster manager and Storage Node
-1. `mkdir -p /opt/stem/storagenode; mkdir /opt/stem/clustermanager`
+#### Install STEM
+1. Prepare directories: `mkdir -p /opt/stem/clustermanager; mkdir /opt/stem/storagenode`
 
-2. `mkdir -p /opt/stem/src; cd /opt/stem/src; git clone git@github.com:odiszapc/stem.git`
+2. Download sources: `mkdir -p /opt/stem/src; cd /opt/stem/src; git clone git@github.com:odiszapc/stem.git`
 
-3. `mvn package -DskipTests`
+3. Build: `mvn package -DskipTests`
 
-4. Cluster manager and Storage node packages are located in `/opt/stem/src/release` directory
-
-5. Extract them to `/opt/stem/clustermanager` and `/opt/stem/storagenode` respectively
+4. Cluster manager and Storage node packages are located in `/opt/stem/src/release` directory as tar.gz archives, extract them into `/opt/stem/clustermanager` and `/opt/stem/storagenode` directories respectively
 
 #### Start STEM
 **Cluster Manager**:
@@ -39,12 +37,12 @@ First, install the latest JDK7 and Maven package manager.
 
 2. Review `/opt/stem/clustermanager/conf/cluster.yaml` configuration file, it's self explained:
 
-    zookeeper_endpoint: localhost:2181
-    web_listen_address: 0.0.0.0:9997
+    zookeeper_endpoint: localhost:2181   # Where the Zookeeper lives
+    web_listen_address: 0.0.0.0:9997     # REST API and Web UI
 
 2. Start Cluster Manager: `/opt/stem/clustermanager/bin/cluster-manager.sh`
 
-3. Initialize cluster talking REST with cluster manager instance:
+3. Initialize cluster talking REST to cluster manager instance:
 
     curl http://localhost:9997/api/cluster/init -X POST -H "Content-Type: application/json" -d @/opt/stem/clustermanager/confinit_cluster.sample.json
 
@@ -56,17 +54,17 @@ If manager responds you with `{"message":"Cluster successfully created"}` you're
 
 1. Open `/opt/stem/storagenode/conf/stem.yaml`. We interested in the two parameters:
 
-    cluster_manager_endpoint: http://localhost:9997 # The core of cluster, local machine by default
-    max_space_allocation_in_mb: # By default node uses entire disk for blob containers, for dev purposes we can set "1024" here to use ont 1GB for data
+    cluster_manager_endpoint: http://localhost:9997    # Cluster manager REST endpoint
+    max_space_allocation_in_mb:                        # By default node uses entire disk for blob containers, for dev purposes we can set "1024" here to use ont 1GB for data
 
 2. Start storage node: `/opt/stem/storagenode/bin/storage-node.sh`
 
-3. To have a control of adding new nodes, each new one must be approved manually (this behaviour may be changed in future). To see waiting nodes run `curl http://localhost:9997/api/cluster/unauthorized`. You'll see the list looks like:
+3. To have a control of adding new nodes, each new one must be approved manually (this behaviour may be changed in future). Look what pending nodes we have by running `curl http://localhost:9997/api/cluster/unauthorized`. You'll see the list looks like:
 
     {
       "nodes": [
         {
-          "id": "081955d7-8c46-47fe-bfb2-09e7413eb726", # <-- we need this
+          "id": "081955d7-8c46-47fe-bfb2-09e7413eb726", # <-- we need this ID
     ...
 
 4. Now we need to approve the node by sending its id to cluster manager (DC1 and RACK1 are default values of datacenter and rack): `curl http://localhost:9997/api/cluster/authorize -X POST -H "Content-Type: application/json" -d "{\"nodeId
