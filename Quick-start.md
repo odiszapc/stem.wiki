@@ -42,7 +42,7 @@ First, install the latest JDK7 and Maven package manager.
 
 3. Start Cluster Manager: `/opt/stem/clustermanager/bin/cluster-manager.sh`
 
-4. Initialize cluster talking REST to cluster manager instance: `curl http://localhost:9997/api/cluster/init -X POST -H "Content-Type: application/json" -d @/opt/stem/clustermanager/confinit_cluster.sample.json`
+4. Initialize cluster talking REST to cluster manager instance: `curl http://localhost:9997/api/cluster/init -X POST -H "Content-Type: application/json" -d @/opt/stem/clustermanager/conf/init_cluster.sample.json`
 
 Feel free to see what's inside the json. Cluster will be initialized to use CRUSH as a partitioner with 100k of buckets, replication factor of 1 and local Cassandra meta store cluster.
 
@@ -65,8 +65,7 @@ If manager responds you with `{"message":"Cluster successfully created"}` you're
           "id": "081955d7-8c46-47fe-bfb2-09e7413eb726", # <-- we need this ID
     ...
 
-4. Now we need to approve the node by sending its id to cluster manager (DC1 and RACK1 are default values of datacenter and rack): `curl http://localhost:9997/api/cluster/authorize -X POST -H "Content-Type: application/json" -d "{\"nodeId
-\":\"081955d7-8c46-47fe-bfb2-09e7413eb726\",\"datacenter\":\"DC1\",\"rack\":\"RACK1\"}"`
+4. Now we need to approve the node by sending its id to cluster manager (DC1 and RACK1 are default values of datacenter and rack): `curl http://localhost:9997/api/cluster/authorize -X POST -H "Content-Type: application/json" -d "{\"nodeId\":\"081955d7-8c46-47fe-bfb2-09e7413eb726\",\"datacenter\":\"DC1\",\"rack\":\"RACK1\"}"`
 
 You'll see: `{"message":"Node was successfully added to cluster","result":"success"}`
 
