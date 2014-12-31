@@ -37,12 +37,14 @@ First, install the latest JDK7 and Maven package manager.
 
 2. Review `/opt/stem/clustermanager/conf/cluster.yaml` configuration file, it's self explained:
 
+
     zookeeper_endpoint: localhost:2181   # Where the Zookeeper lives
     web_listen_address: 0.0.0.0:9997     # REST API and Web UI
 
-2. Start Cluster Manager: `/opt/stem/clustermanager/bin/cluster-manager.sh`
 
-3. Initialize cluster talking REST to cluster manager instance:
+3. Start Cluster Manager: `/opt/stem/clustermanager/bin/cluster-manager.sh`
+
+4. Initialize cluster talking REST to cluster manager instance:
 
     curl http://localhost:9997/api/cluster/init -X POST -H "Content-Type: application/json" -d @/opt/stem/clustermanager/confinit_cluster.sample.json
 
