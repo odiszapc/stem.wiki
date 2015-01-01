@@ -11,7 +11,7 @@ It's controlled by the configuration parameter:
         "contactPoints": ["localhost"]
       },
       "configuration": {
-        "autoApproval": true # here
+        "autoApproval": true     # <------
       }
     }
 
