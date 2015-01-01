@@ -1,4 +1,21 @@
-To have a control over new nodes adding, you can configure cluster the way each new node must be approved manually (this behaviour may be changed in future). After node started look what pending nodes we have by running `curl http://localhost:9997/api/cluster/unauthorized`. You'll see the list looks like:
+To have a control over new nodes adding, you can configure cluster the way each new node must be approved manually (this behaviour may be changed in future).
+
+It's controlled by the configuration parameter:
+
+    {
+      "name": "StemCluster",
+      "vBuckets": 100000,
+      "rf": 1,
+      "partitioner": "crush",
+      "meta": {
+        "contactPoints": ["localhost"]
+      },
+      "configuration": {
+        "autoApproval": true # here
+      }
+    }
+
+After node started look what pending nodes we have by running `curl http://localhost:9997/api/cluster/unauthorized`. You'll see the list looks like:
 
     {
       "nodes": [
