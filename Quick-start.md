@@ -1,6 +1,6 @@
 This document describes how to build and start single-node configuration of STEM cluster.
 
-To build and start STEM from sources you'll need:
+To build and start STEM cluster from sources you'll need:
 
 * Linux/Windows
 * Oracle JVM HotSpot 7+
