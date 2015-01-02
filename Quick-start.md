@@ -10,7 +10,7 @@ To build STEM from sources you'll need:
 
 First, install the latest JDK7 and Maven package manager.
 
-##### Installing Cassandra and Zookeeper:
+##### Installing Cassandra and Zookeeper
 [Download Cassandra](http://archive.apache.org/dist/cassandra/2.0.9/apache-cassandra-2.0.9-bin.tar.gz) and extract it to `/opt/apache-cassandra-2.0.9`. No custom configuration here.
 
 Start Cassandra node: `/opt/apache-cassandra-2.0.9/bin/cassandra`
