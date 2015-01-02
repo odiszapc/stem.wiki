@@ -6,7 +6,7 @@ To build and start STEM cluster from sources you'll need:
 * Oracle JVM HotSpot 7+
 * Cassandra 2.0+
 * Zookeeper
-* Maven 2
+* Maven
 
 First, install the latest JDK7 and Maven package manager.
 
