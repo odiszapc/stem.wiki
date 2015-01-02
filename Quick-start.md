@@ -10,7 +10,7 @@ To build STEM from sources you'll need:
 
 First, install the latest JDK7 and Maven package manager.
 
-##### Install Cassandra and Zookeeper:
+##### Installing Cassandra and Zookeeper:
 [Download Cassandra](http://archive.apache.org/dist/cassandra/2.0.9/apache-cassandra-2.0.9-bin.tar.gz) and extract it to `/opt/apache-cassandra-2.0.9`. No custom configuration here.
 
 Start Cassandra node: `/opt/apache-cassandra-2.0.9/bin/cassandra`
@@ -21,7 +21,7 @@ Create configuration file: `cp /opt/zookeeper-3.4.6/conf/zoo_sample.cfg /opt/zoo
 
 Start Zookeeper instance: `/opt/zookeeper-3.4.6/bin/zkServer.sh start`
 
-#### Install STEM
+##### Building STEM
 Prepare directories: `mkdir -p /opt/stem/clustermanager; mkdir /opt/stem/storagenode`
 
 Download sources: `mkdir -p /opt/stem/src; cd /opt/stem/src; git clone https://github.com/odiszapc/stem.git`
@@ -30,7 +30,7 @@ Build: `cd /opt/stem/src/stem; mvn package -DskipTests`
 
 Cluster manager and Storage node packages are located in `/opt/stem/src/release` directory as tar.gz archives, extract them into `/opt/stem/clustermanager` and `/opt/stem/storagenode` directories respectively
 
-#### Start Cluster Manager:
+##### Starting STEM Cluster Manager
 
 Ensure Zookeeper and Cassandra have been started
 
@@ -47,7 +47,7 @@ Initialize cluster talking REST to cluster manager instance: `curl http://localh
 
 If manager responds you with `{"message":"Cluster successfully created"}` you're on the right way. If not, welcome to our JIRA: http://tracker.stemstorage.org
 
-#### Start Storage Node:
+##### Starting STEM Storage Node
 
 Open `/opt/stem/storagenode/conf/stem.yaml`. We interested in the two parameters:
 
