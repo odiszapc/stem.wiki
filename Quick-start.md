@@ -30,8 +30,7 @@ Build: `cd /opt/stem/src/stem; mvn package -DskipTests`
 
 Cluster manager and Storage node packages are located in `/opt/stem/src/release` directory as tar.gz archives, extract them into `/opt/stem/clustermanager` and `/opt/stem/storagenode` directories respectively
 
-#### Start STEM
-**Start Cluster Manager**:
+#### Start Cluster Manager:
 
 Ensure Zookeeper and Cassandra have been started
 
@@ -48,7 +47,7 @@ Initialize cluster talking REST to cluster manager instance: `curl http://localh
 
 If manager responds you with `{"message":"Cluster successfully created"}` you're on the right way. If not, welcome to our JIRA: http://tracker.stemstorage.org
 
-**Start Storage Node**:
+#### Start Storage Node:
 
 Open `/opt/stem/storagenode/conf/stem.yaml`. We interested in the two parameters:
 
